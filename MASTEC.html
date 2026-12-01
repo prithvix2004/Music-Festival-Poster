@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Music Festival Poster</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --princeton-orange: #f48d3f;
+      --medium-jungle: #16a64b;
+      --fuchsia-plum: #d13f8f;
+      --beige: #edf0dd;
+      --jet-black: #1b2b29;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 32px;
+      overflow-x: hidden;
+      font-family: "Inter", sans-serif;
+      color: var(--beige);
+      background:
+        radial-gradient(circle at top left, rgba(244, 141, 63, 0.30), transparent 24%),
+        radial-gradient(circle at bottom right, rgba(209, 63, 143, 0.25), transparent 30%),
+        linear-gradient(135deg, #0d1716, var(--jet-black));
+    }
+
+    .poster {
+      position: relative;
+      width: min(100%, 620px);
+      min-height: 800px;
+      padding: 34px 42px 28px;
+      overflow: hidden;
+      border-radius: 32px;
+      isolation: isolate;
+
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.015)),
+        linear-gradient(135deg, rgba(22, 166, 75, 0.2), rgba(27, 43, 41, 0.97));
+
+      border: 1px solid rgba(237, 240, 221, 0.14);
+      box-shadow:
+        0 34px 80px rgba(0, 0, 0, 0.48),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+    }
+
+    .poster::before,
+    .poster::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(18px);
+      z-index: -1;
+      opacity: 0.8;
+    }
+
+    .poster::before {
+      width: 300px;
+      height: 300px;
+      top: -90px;
+      left: -60px;
+      background: rgba(244, 141, 63, 0.35);
+    }
+
+    .poster::after {
+      width: 350px;
+      height: 350px;
+      right: -120px;
+      bottom: -120px;
+      background: rgba(209, 63, 143, 0.28);
+    }
+
+    .content {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      min-height: 100%;
+    }
+
+    .topbar {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--beige);
+      opacity: 0.9;
+      font-weight: 800;
+    }
+
+    .eyebrow {
+      margin-top: 44px;
+      font-size: 0.72rem;
+      letter-spacing: 0.42em;
+      text-transform: uppercase;
+      color: var(--princeton-orange);
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .title-wrap {
+      margin-top: 16px;
+      text-align: center;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: "Anton", sans-serif;
+      font-size: clamp(5rem, 15vw, 9rem);
+      font-weight: 400;
+      line-height: 0.8;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--beige);
+      text-shadow:
+        0 0 18px rgba(244, 141, 63, 0.6),
+        5px 5px 0 rgba(209, 63, 143, 0.45);
+    }
+
+    .tag {
+      margin-top: 10px;
+      font-weight: 800;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--beige);
+      font-size: 0.72rem;
+      text-align: center;
+    }
+
+    .date-box {
+      margin-top: 22px;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 16px 30px;
+      border-radius: 999px;
+      border: 1px solid rgba(237, 240, 221, 0.18);
+      background: rgba(237, 240, 221, 0.05);
+      box-shadow: 0 0 24px rgba(244, 141, 63, 0.18);
+    }
+
+    .date {
+      font-size: 1.08rem;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--princeton-orange);
+      font-weight: 900;
+    }
+
+    .location {
+      font-size: 0.66rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--beige);
+      opacity: 0.9;
+    }
+
+    .feature-box {
+      width: 100%;
+      max-width: 520px;
+      margin-top: 28px;
+      padding: 22px 20px;
+      border-top: 1px solid rgba(237, 240, 221, 0.22);
+      border-bottom: 1px solid rgba(237, 240, 221, 0.22);
+      text-align: center;
+      background: rgba(255, 255, 255, 0.025);
+    }
+
+    .feature-box h2 {
+      margin: 0 0 12px;
+      font-size: 1.9rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-family: "Anton", sans-serif;
+      font-weight: 400;
+      color: var(--medium-jungle);
+      text-shadow: 0 0 14px rgba(22, 166, 75, 0.7);
+    }
+
+    .artist-list {
+      display: grid;
+      gap: 8px;
+      font-size: 0.76rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--beige);
+      text-align: center;
+    }
+
+    .artist-list span:nth-child(odd) {
+      color: var(--princeton-orange);
+    }
+
+    .ticket-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      max-width: 520px;
+      margin-top: 24px;
+      gap: 24px;
+    }
+
+    .ticket-info {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+    }
+
+    .ticket-info small {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 0.6rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(237, 240, 221, 0.7);
+    }
+
+    .price {
+      font-family: "Anton", sans-serif;
+      font-size: 2.3rem;
+      line-height: 1;
+      letter-spacing: 0.08em;
+      color: var(--princeton-orange);
+      text-shadow: 0 0 12px rgba(244, 141, 63, 0.7);
+    }
+
+    .cta {
+      display: inline-block;
+      padding: 16px 20px;
+      border-radius: 12px;
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 0.72rem;
+      font-weight: 900;
+      color: var(--jet-black);
+      background: linear-gradient(135deg, var(--princeton-orange), var(--medium-jungle), var(--fuchsia-plum));
+      box-shadow: 0 14px 30px rgba(209, 63, 143, 0.2);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .cta:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 34px rgba(209, 63, 143, 0.28);
+    }
+
+    .bars {
+      margin-top: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: end;
+      gap: 6px;
+      height: 30px;
+    }
+
+    .bars span {
+      display: block;
+      width: 5px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, var(--medium-jungle), var(--princeton-orange));
+      box-shadow: 0 0 12px rgba(22, 166, 75, 0.6);
+      animation: beat 0.9s ease-in-out infinite alternate;
+    }
+
+    .bars span:nth-child(2n) {
+      background: linear-gradient(180deg, var(--fuchsia-plum), var(--princeton-orange));
+    }
+
+    .bars span:nth-child(1) { height: 12px; animation-delay: 0.1s; }
+    .bars span:nth-child(2) { height: 24px; animation-delay: 0.45s; }
+    .bars span:nth-child(3) { height: 30px; animation-delay: 0.15s; }
+    .bars span:nth-child(4) { height: 18px; animation-delay: 0.6s; }
+    .bars span:nth-child(5) { height: 28px; animation-delay: 0.2s; }
+    .bars span:nth-child(6) { height: 14px; animation-delay: 0.55s; }
+    .bars span:nth-child(7) { height: 20px; animation-delay: 0.35s; }
+
+    .contact {
+      margin-top: 18px;
+      font-size: 0.7rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(237, 240, 221, 0.82);
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .contact strong {
+      color: var(--beige);
+    }
+
+    @keyframes beat {
+      0% {
+        transform: scaleY(0.5);
+        opacity: 0.7;
+      }
+      100% {
+        transform: scaleY(1.2);
+        opacity: 1;
+      }
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 16px;
+      }
+
+      .poster {
+        width: 100%;
+        min-height: 720px;
+        padding: 26px 20px 24px;
+        border-radius: 24px;
+      }
+
+      .eyebrow {
+        margin-top: 38px;
+        font-size: 0.62rem;
+        letter-spacing: 0.25em;
+      }
+
+      h1 {
+        font-size: clamp(4.5rem, 23vw, 7rem);
+      }
+
+      .date {
+        font-size: 0.88rem;
+      }
+
+      .location {
+        font-size: 0.58rem;
+        letter-spacing: 0.2em;
+      }
+
+      .ticket-row {
+        align-items: flex-start;
+        gap: 16px;
+      }
+
+      .cta {
+        padding: 13px 14px;
+        font-size: 0.62rem;
+        letter-spacing: 0.1em;
+      }
+
+      .artist-list {
+        font-size: 0.68rem;
+        letter-spacing: 0.08em;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="poster">
+    <div class="content">
+      <header class="topbar">
+        <span>Live Festival</span>
+        <span>2026</span>
+      </header>
+
+      <p class="eyebrow">Turn up the music</p>
+
+      <div class="title-wrap">
+        <h1>RAVE<br>FST</h1>
+      </div>
+
+      <p class="tag">Live | 2026</p>
+
+      <section class="date-box" aria-label="Event information">
+        <time class="date" datetime="2026-09-19">19 September 2026</time>
+        <div class="location">Trivandrum, Kerala</div>
+      </section>
+
+      <section class="feature-box" aria-labelledby="featured-artists">
+        <h2 id="featured-artists">Featuring</h2>
+
+        <div class="artist-list">
+          <span>A.R Rahman</span>
+          <span>Vineeth Sreenivasan</span>
+          <span>Yesudas</span>
+          <span>Jakes Bejoy</span>
+          <span>Sooraj Santhosh</span>
+        </div>
+      </section>
+
+      <div class="ticket-row">
+        <div class="ticket-info">
+          <small>Ticket price</small>
+          <div class="price">₹ 800</div>
+        </div>
+
+        <a href="https://example.com/tickets" class="cta" target="_blank" rel="noopener noreferrer">
+          Get tickets
+        </a>
+      </div>
+
+      <div class="bars" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+
+      <div class="contact">
+        <strong>Contact us</strong> • +91 98765 43210
+      </div>
+    </div>
+  </main>
+</body>
+</html>
